@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Complaint & Request Portal | SINCET</title>
+  <link rel="icon" type="image/png" href="SINCET LOGO EDITED.jpg">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="SINCET LOGO EDITED.jpg" alt="SINCET" style="width:46px;height:46px;border-radius:12px;">
+      </div>
+      <div>
+        <h1>Smart Complaint & Request Portal</h1>
+        <p class="lead">Department of Information Technology, SINCET</p>
+      </div>
+      <div class="spacer"></div>
+      <div class="muted">View and manage student complaints with analytics</div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="grid">
+      <main class="card" id="main">
+
+        <!-- AUTH AREA -->
+        <div id="authView">
+          <div class="auth">
+            <!-- SIGN UP -->
+            <div class="card">
+              <h3><i data-lucide="user-plus"></i> Sign up (Students & Staff)</h3>
+              <label>Name
+                <input id="su_name" type="text" placeholder="Your name">
+              </label>
+              <label>Email
+                <input id="su_email" type="email" placeholder="yourmail@gmail.com">
+              </label>
+              <label>Role
+                <select id="su_role">
+                  <option value="student">Student</option>
+                  <option value="admin">Admin</option>
+                  <option value="warden">Warden</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </label>
+              <div class="row" style="margin-top:8px;">
+                <button class="btn" id="signupBtn">Create Account</button>
+                <button class="btn ghost" id="toLogin">Already have an account</button>
+              </div>
+            </div>
+
+            <!-- LOGIN -->
+            <div class="card">
+              <h3><i data-lucide="log-in"></i> Login</h3>
+              <label>Email
+                <input id="li_email" type="email" placeholder="yourmail@gmail.com">
+              </label>
+              <label>Role
+                <select id="li_role">
+                  <option value="student">Student</option>
+                  <option value="admin">Admin</option>
+                  <option value="warden">Warden</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </label>
+              <div class="row" style="margin-top:8px">
+                <button class="btn" id="loginBtn">Login</button>
+                <button class="btn ghost" id="demoLogin">Guest Mode</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="appView" style="display:none">
+          <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+            <div style="flex:1">
+              <h2 id="welcome">Welcome</h2>
+              <div class="muted">Role: <span id="myRole"></span> · Email: <span id="myEmail"></span></div>
+            </div>
+            <div class="flex">
+              <button class="btn ghost small" id="logoutBtn">
+                <i data-lucide="log-out"></i> Logout
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+            <!-- SUBMIT FORM -->
+            <div class="card">
+              <h3 style="margin-top:0"><i data-lucide="message-circle"></i> Submit Complaint / Request</h3>
+              <label>Category
+                <select id="cat">
+                  <option>Hostel</option>
+                  <option>Lab</option>
+                  <option>Classroom</option>
+                  <option>Library</option>
+                  <option>Transport</option>
+                  <option>Toilet</option>
+                  <option>Playground</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Priority
+                <select id="priority">
+                  <option value="low">Low</option>
+                  <option value="med">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+              <label>Title
+                <input id="title" type="text" placeholder="Short title">
+              </label>
+              <label>Description
+                <textarea id="desc" placeholder="Explain the problem"></textarea>
+              </label>
+              <label>Attachment (photo)
+                <input id="attach" type="file" accept="image/*">
+              </label>
+              <div class="row" style="margin-top:8px">
+                <button class="btn" id="submitTicket">Submit</button>
+                <button class="btn ghost" id="clearForm">Clear</button>
+              </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="card">
+              <h3 style="margin-top:0"><i data-lucide="zap"></i> Quick Actions</h3>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <button class="btn" id="viewMine"><i data-lucide="user"></i> My Complaints</button>
+                <button class="btn ghost" id="viewAll"><i data-lucide="users"></i> All Complaints (Staff)</button>
+                <button class="btn ghost" id="analyticsBtn"><i data-lucide="bar-chart-3"></i> View Analytics</button>
+                <div class="muted" style="margin-top:8px;font-size:13px">
+                  Tip: Staff/Warden can assign tickets and change status.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="listArea"></div>
+        </div>
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="card">
+        <div class="panel-title">
+          <div>
+            <strong><i data-lucide="activity"></i> Overview & Analytics</strong>
+            <div class="muted">Track complaints and feedback stats</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <div class="muted">Total Complaints Raised</div>
+          <h2 id="totalTickets">0</h2>
+          <div class="muted">Open · In Progress · Resolved</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <div class="card" style="flex:1;padding:10px;text-align:center">
+              <div class="muted">Open</div>
+              <div id="countOpen">0</div>
+            </div>
+            <div class="card" style="flex:1;padding:10px;text-align:center">
+              <div class="muted">In Progress</div>
+              <div id="countProg">0</div>
+            </div>
+            <div class="card" style="flex:1;padding:10px;text-align:center">
+              <div class="muted">Resolved</div>
+              <div id="countRes">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <canvas id="catChart" width="300" height="150"></canvas>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="muted">Notes</div>
+          <div class="muted" style="font-size:13px;margin-top:6px">
+            This demo is fully static — connect to a database or Google Apps Script to make it live.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="text-align:center;margin-top:30px;color:var(--muted);font-size:13px;">
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:20px 0;">
+      <p>© 2025 <strong>SINCET IT Department</strong> · Designed for College Project Expo</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

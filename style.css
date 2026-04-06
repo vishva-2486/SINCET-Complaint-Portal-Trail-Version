@@ -1,0 +1,294 @@
+/* === SMART COMPLAINT PORTAL — Modern Glass UI === */
+
+:root {
+  --bg: #0b1020;
+  --card: rgba(20, 26, 45, 0.75);
+  --muted: #a0a8c0;
+  --accent: #7c5cff;
+  --accent-2: #34d399;
+  --danger: #ff6b6b;
+  --radius: 18px;
+  --blur: 14px;
+  --transition: 0.25s ease;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* === Global Reset === */
+* {
+  box-sizing: border-box;
+  transition: all var(--transition);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at top left, #111633, #06070c);
+  color: #f0f4ff;
+}
+
+/* === App Container === */
+.app {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 28px;
+}
+
+/* === Header === */
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(var(--blur));
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), #3b82f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 2px 8px rgba(124, 92, 255, 0.6);
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+p.lead {
+  color: var(--muted);
+  margin: 4px 0 0 0;
+}
+
+/* === Layout Grid === */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+}
+
+/* === Cards === */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 6px 24px rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(var(--blur));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(124, 92, 255, 0.25);
+}
+
+/* === Inputs === */
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+input[type=text],
+input[type=email],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6eef8;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.3);
+}
+
+/* === Buttons === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), #3b82f6);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(124, 92, 255, 0.4);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.small {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* === Auth Section === */
+.auth {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.auth .card {
+  flex: 1;
+}
+
+/* === Ticket Cards === */
+.ticket {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ticket:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ticket .meta {
+  flex: 1;
+}
+
+/* === Tags & Status === */
+.tag {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.tag.low {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--accent-2);
+}
+
+.tag.med {
+  background: rgba(255, 193, 7, 0.15);
+  color: #fbbf24;
+}
+
+.tag.high {
+  background: rgba(255, 107, 107, 0.15);
+  color: var(--danger);
+}
+
+.status {
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.status.pending {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.status.progress {
+  background: linear-gradient(90deg, var(--accent), #3b82f6);
+  color: #fff;
+}
+
+.status.resolved {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  color: #fff;
+}
+
+/* === Panels === */
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.flex {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* === Charts & Counters === */
+#catChart {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .ticket {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* === Responsive Design === */
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .app {
+    padding: 16px;
+  }
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
